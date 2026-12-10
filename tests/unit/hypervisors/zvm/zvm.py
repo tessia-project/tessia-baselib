@@ -281,6 +281,7 @@ class TestHypervisorZvm(TestCase):
             mock.call('q v  f5f0'),
             mock.call('q v  f5f1'),
             mock.call('q v  f5f2'),
+            mock.call('#cp term more 1 1'),
             mock.call('i 1c5d'),
         ]
         self.assertListEqual(mock_s3270.string.mock_calls, call_list)
@@ -366,6 +367,7 @@ class TestHypervisorZvm(TestCase):
             mock.call('set loaddev portname 10050763 0503c5ae lun 1022400d '
                       '00000000'),
             mock.call('q loaddev'),
+            mock.call('#cp term more 1 1'),
             mock.call('i 1740')
         ]
         self.assertListEqual(mock_s3270.string.mock_calls, call_list)

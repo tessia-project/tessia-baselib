@@ -10,6 +10,9 @@ spec:
       type: string
     - name: deleteExisting
       type: string
+    - name: commit
+      type: string
+      description: PR head commit to test
   steps:
     - image: 'image-registry.openshift-image-registry.svc:5000/tessia-baselib/ubuntu:latest'
       name: test
@@ -27,11 +30,19 @@ spec:
         # Clone repository
         git clone $(params.url) .
 
-        # Fetch the PR merge ref
-        git fetch origin +refs/pull/$(params.pr-number)/merge
+        # # Fetch the PR merge ref
+        # git fetch origin +refs/pull/$(params.pr-number)/merge
 
-        # Checkout FETCH_HEAD safely
-        git checkout -qf FETCH_HEAD
+        # # Checkout FETCH_HEAD safely
+        # git checkout -qf FETCH_HEAD
+
+        # refs/pull/<n>/merge is built lazily by GitHub and can stay stale after a push,
+        # which made runs test old code. Check out the exact commit of this run instead.
+        git fetch origin +refs/pull/$(params.pr-number)/head
+
+        git checkout -qf $(params.commit)
+        echo "Checked out:"
+        git log -1 --format='%H %s'
 
   workspaces:
     - name: output

@@ -27,7 +27,9 @@ spec:
     - name: pr-number
       value: "{{pull_request_number}}"
     - name: event
-      value: "{{event_type}}"         
+      value: "{{event_type}}"
+    - name: commit
+      value: "{{revision}}"
   pipelineRef:
     name: tessia-baselib
   timeouts:
