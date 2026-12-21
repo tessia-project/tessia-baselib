@@ -40,6 +40,9 @@ import zhmcclient
 # CONSTANTS AND DEFINITIONS
 #
 
+# timeout in seconds to wait for an LPAR activation; zhmcclient's default of
+# 60s is too short on some CPCs
+LPAR_ACTIVATION_TIMEOUT = 120  # seconds
 # regex to wait for in operating system messages
 MESSAGES_DEFAULT_PATTERN = r'debirf-rescue:~#\s*$'
 # how long to load messages after live image is booted into installer
@@ -885,7 +888,9 @@ class HypervisorHmc(HypervisorBase):
                                wait_for_completion=False, force=True)
             # wait for LPAR to become active in either state; see
             # HMC Web Services API "Activate Logical Partition"
-            guest_obj.wait_for_status(['not-operating', 'operating'])
+            # use longer timeout than zhmcclient's default (see constant)
+            guest_obj.wait_for_status(['not-operating', 'operating'],
+                                      LPAR_ACTIVATION_TIMEOUT)
         except zhmcclient.HTTPError as exc:
             if exc.http_status == 500 and exc.reason == 263:
                 # Activation is complete. The load was not processed.
@@ -1197,7 +1202,9 @@ class HypervisorHmc(HypervisorBase):
                     wait_for_completion=False, force=True)
                 # wait for LPAR to become active in either state; see
                 # HMC Web Services API "Activate Logical Partition"
-                guest_obj.wait_for_status(['not-operating', 'operating'])
+                # use longer timeout than zhmcclient's default (see constant)
+                guest_obj.wait_for_status(['not-operating', 'operating'],
+                                          LPAR_ACTIVATION_TIMEOUT)
             except zhmcclient.HTTPError as exc:
                 if exc.http_status == 500 and exc.reason == 263:
                     # Activation is complete. The load was not processed.
@@ -1331,7 +1338,9 @@ class HypervisorHmc(HypervisorBase):
                 wait_for_completion=False, force=True)
             # wait for LPAR to become active in either state; see
             # HMC Web Services API "Activate Logical Partition"
-            guest_obj.wait_for_status(['not-operating', 'operating'])
+            # use longer timeout than zhmcclient's default (see constant)
+            guest_obj.wait_for_status(['not-operating', 'operating'],
+                                      LPAR_ACTIVATION_TIMEOUT)
         except zhmcclient.HTTPError as exc:
             if exc.http_status == 500 and exc.reason == 263:
                 # Activation is complete. The load was not processed.
