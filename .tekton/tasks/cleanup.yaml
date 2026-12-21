@@ -23,6 +23,7 @@ spec:
         ls -a
         shopt -s dotglob
         rm -rf -- *
+        find "$(workspaces.source.path)" -mindepth 1 -delete
         echo "Cleanup completed."
         ls -a
   workspaces:

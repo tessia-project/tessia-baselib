@@ -382,6 +382,10 @@ class HypervisorZvm(HypervisorBase):
                     raise RuntimeError('Query loaddev failed with: {}'.format(
                         re_match.group()))
 
+            # prevent 3270 buffer blockage during Linux boot output
+            # wait for 2 seconds and match for "Kernel command line: "
+            self._cms.run('term more 1 1', use_cp=True)
+
             _, re_match = self._cms.run('i {}'.format(
                 devno), wait_for=['Kernel command line: ', 'login: '],
                 timeout=180)

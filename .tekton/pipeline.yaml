@@ -29,7 +29,11 @@ spec:
     - default: push
       description: tells which event the pipelinerun for
       name: event
-      type: string        
+      type: string
+    - default: ""
+      description: commit SHA to check out for pull-request runs
+      name: commit
+      type: string
   tasks:
     - name: fetch-source
       params:
@@ -60,6 +64,8 @@ spec:
           value: $(params.pr-number)
         - name: deleteExisting
           value: "true"
+        - name: commit
+          value: $(params.commit)
       taskRef:
         kind: Task
         name: git-clone-pr
